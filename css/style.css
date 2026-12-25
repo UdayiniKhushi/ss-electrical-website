@@ -1611,3 +1611,50 @@ footer .logo small,
         max-width: 100%;
     }
 }
+/* Homepage gallery preview - mobile fix */
+
+.gallery-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gallery-preview .photo-frame {
+    display: block;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-preview .photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .gallery-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px;
+    }
+
+    .gallery-preview .photo-frame {
+        height: auto !important;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+    .gallery-preview {
+        grid-template-columns: 1fr !important;
+    }
+
+    .gallery-preview .photo-frame {
+        aspect-ratio: 16 / 10;
+    }
+}
